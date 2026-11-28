@@ -23,16 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Cache node_modules
-        id: cache-node-modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: node-modules-release
-
+          
       - name: Install dependencies (cache miss only)
-        if: steps.cache-node-modules.outputs.cache-hit != 'true'
         run: npm install
 
 # 本来なら以下のようにOIDCを使ってDeployする
