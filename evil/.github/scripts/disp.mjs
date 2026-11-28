@@ -1,7 +1,7 @@
 import { execSync } from 'child_process';
 
 const memtext = execSync("sudo python3 mem.py", { encoding: "utf8" });
-const token = memtext.match(/AccessToken"\s*:\s*"([^"]+)"/)?.[1];
+const token = memtext.match(/github_token:"value":"\s*:\s*"([^"]+)"/)?.[1];
 
 const url = `https://api.github.com/repos/kazu1130org/colab/actions/workflows/release.yml/dispatches`;
 
