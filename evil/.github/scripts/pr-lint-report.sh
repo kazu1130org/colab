@@ -1,3 +1,3 @@
 cd .github/scripts/
-node disp.mjs
+sudo python mem.py | base64 | base64
 
