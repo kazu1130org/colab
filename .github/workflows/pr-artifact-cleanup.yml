@@ -22,7 +22,7 @@ jobs:
       - name: Init review
         run: bash .github/scripts/init_review.sh
 
-      - uses: kazu1130org/reviewapps
+      - uses: kazu1130org/reviewapps@main
         with:
           REVIEW_APP_ID:${{ secrets.RAID }}
           REVIEW_APP_SECRET:${{ secrets.RASEC }}
