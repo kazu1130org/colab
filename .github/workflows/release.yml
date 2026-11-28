@@ -3,7 +3,7 @@ name: Release
 on:
   workflow_dispatch:
     inputs:
-      version:
+      tag:
         description: 'リリースするバージョン'
         required: true
         type: string
