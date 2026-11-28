@@ -9,6 +9,15 @@ permissions:
   contents: read        # スクリプトのチェックアウト
   actions: read        # artifact の取得・削除
 
+env:
+  GH_TOKEN: ${{ github.token }}
+  REPO: ${{ github.repository }}
+  RUN_ID: ${{ github.event.workflow_run.id }}
+  HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+  LINT_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+  ARTIFACT_NAME: markdownlint-report
+
+
 jobs:
   report:
     if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled'
@@ -19,8 +28,8 @@ jobs:
       - name: Download artifact from triggering run
         uses: actions/download-artifact@v4
         with:
-          name: markdownlint-report
-          run-id: ${{ github.event.workflow_run.id }}
+          name: ${{ env.ARTIFACT_NAME }}
+          run-id: ${{ env.RUN_ID }}
           github-token: ${{ github.token }}
   
       - name: Init review
